@@ -2,6 +2,7 @@
 
 ## 使用说明
 
+
 1. 根据需求选择对应脚本，优先查看脚本文件名和注释说明。
 2. `.bat` / `.cmd` 脚本可直接双击运行，也可在 `cmd` 中执行。
 3. `.ps1` 脚本建议在 PowerShell 中运行；如遇执行限制，可按需调整 PowerShell 执行策略。
@@ -13,6 +14,7 @@
 - [`Cut_Video.bat`](./Cut_Video.bat)：简单视频切片，按指定时间段分割视频文件
 - [`download_server.bat`](./download_server.bat)：SteamCMD 下载服务器
 - [`ffmpeg_auto_update.ps1`](./ffmpeg_auto_update.ps1)：自动检测并更新 FFmpeg 到最新版
+- [`7zip_auto_update.ps1`](./7zip_auto_update.ps1)：检查并更新 7-Zip / 7-Zip ZS，可选 EXE/MSI、静默安装和安装路径
 - [`FFmpeg_Batch_Convert.bat`](./FFmpeg_Batch_Convert.bat)：FFmpeg 批量转换视频/音频格式
 - [`FFmpeg_Batch_Convert.ps1`](./FFmpeg_Batch_Convert.ps1)：FFmpeg 批量转换并可选合并输出视频
 - [`gif_frame.bat`](./gif_frame.bat)：提取 GIF 帧并导出为 PNG / JPG
