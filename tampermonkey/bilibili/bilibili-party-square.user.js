@@ -1,11 +1,11 @@
 // ==UserScript==
 // @name         Bilibili 庆会广场
 // @namespace    Schwi
-// @version      1.0.1
+// @version      1.0.2
 // @description  查询、筛选和浏览 Bilibili 庆会广场活动
 // @author       Schwi
 // @match        *://*.bilibili.com/*
-// @require      https://update.greasyfork.org/scripts/597988/1947281/Shadow%20DOM%20Dialog%20Utility.js
+// @require      https://update.greasyfork.org/scripts/597988/2001408/Shadow%20DOM%20Dialog%20Utility.js
 // @connect      api.live.bilibili.com
 // @connect      api.vc.bilibili.com
 // @grant        GM.xmlHttpRequest
@@ -62,7 +62,7 @@
             #${IDS.results} .bps-count { margin-left: auto; color: #667085; font-size: 12px; white-space: nowrap; }
             #${IDS.results} .bps-list { flex: 1; min-height: 0; overflow: auto; padding: 16px 18px 24px; }
             #${IDS.results} .bps-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; align-content: start; }
-            #${IDS.results} .bps-card { position: relative; min-width: 0; height: 300px; overflow: hidden; border: 1px solid #d8dee4; border-radius: 6px; background: #252b36; color: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
+            #${IDS.results} .bps-card { position: relative; min-width: 0; height: 300px; overflow: hidden; border: 1px solid #d8dee4; border-radius: 6px; color: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .08); }
             #${IDS.results} .bps-card:hover { border-color: #50b7e2; box-shadow: 0 6px 18px rgba(0, 54, 93, .2); }
             #${IDS.results} .bps-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
             #${IDS.results} .bps-card-body { position: relative; display: flex; flex-direction: column; height: 100%; padding: 12px; background: linear-gradient(180deg, rgba(0, 0, 0, .18) 0%, rgba(0, 0, 0, .82) 100%); }
@@ -247,12 +247,13 @@
         const lottery = createSelect('开奖状态', [['all', '开奖：全部'], ['drawn', '已开奖'], ['pending', '未开奖']]);
         const subscription = createSelect('预约状态', [['all', '预约：全部'], ['subscribed', '已预约'], ['unsubscribed', '未预约']]);
         const live = createSelect('直播状态', [['all', '直播：全部'], ['live', '直播中'], ['offline', '未开播']]);
+        const poster = createSelect('海报状态', [['all', '海报：全部'], ['has', '海报：有'], ['none', '海报：无']]);
         const posterLabel = createElement('label', { className: 'bps-poster-toggle', text: '仅显示海报' });
         const posterOnly = createElement('input', { attributes: { type: 'checkbox' } });
         posterLabel.prepend(posterOnly);
         const reset = createElement('button', { text: '重置筛选', attributes: { type: 'button' } });
         const count = createElement('span', { className: 'bps-count' });
-        toolbar.append(search, reward, lottery, subscription, live, posterLabel, reset, count);
+        toolbar.append(search, reward, lottery, subscription, live, poster, posterLabel, reset, count);
 
         const list = createElement('main', { className: 'bps-list' });
         const grid = createElement('div', { className: 'bps-grid' });
@@ -283,6 +284,8 @@
             if (subscription.value === 'unsubscribed' && party.is_subscribed !== 0) return false;
             if (live.value === 'live' && !isLive(party)) return false;
             if (live.value === 'offline' && isLive(party)) return false;
+            if (poster.value === 'has' && !party.party_poster) return false;
+            if (poster.value === 'none' && party.party_poster) return false;
             return true;
         }
         function renderNext() {
@@ -301,11 +304,11 @@
             subtitle.textContent = `已收集 ${state.parties.length.toLocaleString()} 个庆会，可使用筛选快速定位`;
             renderNext();
         }
-        [search, reward, lottery, subscription, live].forEach(control => control.addEventListener(control === search ? 'input' : 'change', applyFilters));
+        [search, reward, lottery, subscription, live, poster].forEach(control => control.addEventListener(control === search ? 'input' : 'change', applyFilters));
         posterOnly.addEventListener('change', () => dialog.classList.toggle('bps-poster-only', posterOnly.checked));
         reset.addEventListener('click', () => {
             search.value = '';
-            [reward, lottery, subscription, live].forEach(select => { select.value = 'all'; });
+            [reward, lottery, subscription, live, poster].forEach(select => { select.value = 'all'; });
             posterOnly.checked = false;
             dialog.classList.remove('bps-poster-only');
             applyFilters();
