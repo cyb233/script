@@ -42,7 +42,7 @@
 	</Rule>
 	<Rule enabled="true">
 		<Action type="Chain">200</Action>
-		<Applications>Codex.exe</Applications>
+		<Applications>Codex.exe;ChatGPT.exe</Applications>
 		<Name>Codex</Name>
 	</Rule>
 	<Rule enabled="true">
