@@ -288,7 +288,7 @@
 		</Rule>
 		<Rule enabled="true">
 			<Action type="Chain">200</Action>
-			<Applications>PowerToys.exe;PowerToys*.exe</Applications>
+			<Applications>PowerToys.exe;PowerToys*.exe;PowerToys.Update.exe</Applications>
 			<Name>PowerToys</Name>
 		</Rule>
 		<Rule enabled="true">
