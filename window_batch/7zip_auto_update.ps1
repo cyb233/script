@@ -29,10 +29,14 @@ function Get-Architecture {
     if ([string]::IsNullOrWhiteSpace($architecture)) {
         $architecture = $env:PROCESSOR_ARCHITECTURE
     }
+    if ([string]::IsNullOrWhiteSpace($architecture)) {
+        $architecture = [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString()
+    }
 
     switch ($architecture.ToUpperInvariant()) {
         "ARM64" { return "arm64" }
         "AMD64" { return "x64" }
+        "X64" { return "x64" }
         default { return "x86" }
     }
 }
@@ -352,6 +356,6 @@ try {
     Write-Host "更新完成。"
     Remove-Item -LiteralPath $downloadPath -Force -ErrorAction SilentlyContinue
 } catch {
-    Write-Error ("更新失败: " + $_.Exception.Message)
+    Write-Error ("更新失败: " + $_.Exception.Message + "`n" + $_.ScriptStackTrace) -ErrorAction Continue
     exit 1
 }
