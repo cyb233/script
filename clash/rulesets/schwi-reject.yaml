@@ -1,5 +1,27 @@
 payload:
   - DOMAIN-KEYWORD,js96110
+
+  # 小米 / Redmi / POCO（HyperOS / MIUI）
+  # acxun《HyperOS 预装组件调查报告》第 9 节，基于 HyperOS 3.0 真机抓包和反编译
+  # https://github.com/acxun/hyperos-dm-report/blob/main/docs/report_public.md
+  # HyperPGuard 1.5.10 的 LSPosed 模块发布说明补充了两条风险校验域名
+  # https://modules.lsposed.org/module/io.github.vivibibi30.hyperpguard/
+  - DOMAIN,api.installer.xiaomi.com # 安装器配置查询及安装、取消事件元数据上报（/avl/upload）
+  - DOMAIN,virus-engine.sec.miui.com # GuardProvider 云查杀（/risk/scan），接收 APK 的包名及签名等特征
+  - DOMAIN,verify.sec.xiaomi.com # 风险校验查询，携带待装应用包名和 APK 哈希（模块说明）
+  - DOMAIN,tz.sec.xiaomi.com # 模块说明列出的另一条风险校验域名
+
+  # OPPO / 一加（ColorOS）
+  # 璃火牙的 OPPO 安装器分析，基于 OPPO Reno 8 / ColorOS 14 的 ProxyPin 抓包
+  # https://lihvarya.com/夺回设备控制权：无感屏蔽-oppo-coloros-第三方应用安装云/
+  - DOMAIN,app-installer-cn.heytapmobi.com # 安装事件及结果上报
+  - DOMAIN,virusinfo-cloudscan-cn.heytapmobi.com # 手机管家云查杀，上传待装 APK 特征
+  - DOMAIN,obus-cn.dc.heytapmobi.com # 安装相关行为埋点上报
+  - DOMAIN,classify-app-cn.allawntech.com # 提交待装应用包名以查询应用分类（/api/getCategoryInfo）
+
+  # vivo / iQOO（OriginOS）
+  # 璃火牙的 iQOO 安装器分析，基于 iQOO Neo9S Pro+ / OriginOS 6 的抓包
+  # https://lihvarya.com/夺回设备控制权（二）：屏蔽-iqoo-originos-第三方应用安装/
   - DOMAIN,viav-cse.avlyun.com # 安天 AVL 云查杀
   - DOMAIN,msch.f.360.cn # 360 移动安全查杀
   - DOMAIN,isecure.vivo.com.cn # vivo 安全服务
@@ -7,3 +29,28 @@ payload:
   - DOMAIN,stinmmtn.vivo.com.cn # 安装策略与管控
   - DOMAIN,prt-stsdk.vivo.com.cn # 安装统计与埋点
   - DOMAIN,ort-stsdk.vivo.com.cn # 安装统计与埋点
+
+  # 三星（国行 One UI）
+  # 据提供的 Bilibili 专栏《PureV2：从国行三星安装器隐私审计……》摘要，原文待核
+  # 摘要所述样本为 One UI 8 的 com.samsung.android.packageinstaller 16.1.04.0，证据来自反编译和请求分析
+  - DOMAIN,tdapi.srcgsre.com # 拉取可信下载配置与免检白名单（/trust-download-config）
+  - DOMAIN,cn-ms.galaxyappstore.com # 与国行 Galaxy Store 比对应用包名和版本
+  - DOMAIN,clickstream-data.srcgsre.com # 安装行为埋点，记录安装来源及应用包名
+  - DOMAIN,adx.ad-survey.com # 鹏泰互动广告匹配，安装过程中可能触发
+  - DOMAIN,dc.di.atlas.samsung.com # 安装器诊断日志投递
+
+  # 华为（HarmonyOS / EMUI）
+  # 关联域名，仅供参考，缺少可归因到手机安装器的扫描抓包
+  # 华为安全中心的特征库说明 https://info.support.huawei.com/info-finder/encyclopedia/zh/反病毒.html
+  # 立陶宛国家网络安全中心的 5G 手机评估报告表 2 https://www.nksc.lt/doc/en/analysis/2021-08-23_5G-CN-analysis_env3.pdf#page=6
+  # isecurity.huawei.com — 华为网络设备安全特征库服务
+  # sec.huawei.com — 华为安全服务域名，所提供线索提及安全更新
+  # pay7.hicloud.com — 评估报告列出的华为应用市场基础设施
+
+  # 荣耀（MagicOS）
+  # 关联域名，仅供参考，安装器扫描用途待核
+  # Netify 观测到的荣耀 CDN 主机名 https://www.netify.ai/resources/domains/hihonorcdn.com
+  # 荣耀账号用户协议 https://agreement.itsec.honor.com/asm/agrFile/getHtmlFile?agrNo=2000102&branchId=2&country=CN&langCode=zh-cn
+  # apppkg-p01-drcn.hihonorcdn.com — 荣耀 CDN，按主机名推测用于应用包分发
+  # configdownload-drcn.hihonorcdn.com — 荣耀 CDN，按主机名推测用于配置下载
+  # agreement.itsec.honor.com — 荣耀账号协议与隐私声明页面
