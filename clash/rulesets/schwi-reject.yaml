@@ -31,26 +31,12 @@ payload:
   - DOMAIN,ort-stsdk.vivo.com.cn # 安装统计与埋点
 
   # 三星（国行 One UI）
-  # 据提供的 Bilibili 专栏《PureV2：从国行三星安装器隐私审计……》摘要，原文待核
-  # 摘要所述样本为 One UI 8 的 com.samsung.android.packageinstaller 16.1.04.0，证据来自反编译和请求分析
-  - DOMAIN,tdapi.srcgsre.com # 拉取可信下载配置与免检白名单（/trust-download-config）
-  - DOMAIN,cn-ms.galaxyappstore.com # 与国行 Galaxy Store 比对应用包名和版本
-  - DOMAIN,clickstream-data.srcgsre.com # 安装行为埋点，记录安装来源及应用包名
-  - DOMAIN,adx.ad-survey.com # 鹏泰互动广告匹配，安装过程中可能触发
-  - DOMAIN,dc.di.atlas.samsung.com # 安装器诊断日志投递
-
-  # 华为（HarmonyOS / EMUI）
-  # 关联域名，仅供参考，缺少可归因到手机安装器的扫描抓包
-  # 华为安全中心的特征库说明 https://info.support.huawei.com/info-finder/encyclopedia/zh/反病毒.html
-  # 立陶宛国家网络安全中心的 5G 手机评估报告表 2 https://www.nksc.lt/doc/en/analysis/2021-08-23_5G-CN-analysis_env3.pdf#page=6
-  # isecurity.huawei.com — 华为网络设备安全特征库服务
-  # sec.huawei.com — 华为安全服务域名，所提供线索提及安全更新
-  # pay7.hicloud.com — 评估报告列出的华为应用市场基础设施
-
-  # 荣耀（MagicOS）
-  # 关联域名，仅供参考，安装器扫描用途待核
-  # Netify 观测到的荣耀 CDN 主机名 https://www.netify.ai/resources/domains/hihonorcdn.com
-  # 荣耀账号用户协议 https://agreement.itsec.honor.com/asm/agrFile/getHtmlFile?agrNo=2000102&branchId=2&country=CN&langCode=zh-cn
-  # apppkg-p01-drcn.hihonorcdn.com — 荣耀 CDN，按主机名推测用于应用包分发
-  # configdownload-drcn.hihonorcdn.com — 荣耀 CDN，按主机名推测用于配置下载
-  # agreement.itsec.honor.com — 荣耀账号协议与隐私声明页面
+  # 某不知名字幕组的 Bilibili 专栏《PureV2：从国行三星安装器隐私审计，到意外解锁隐藏的原生 AOSP 安装界面的探索过程与技术细节》（2026-11-10）
+  # https://www.bilibili.com/opus/1268909312691929090
+  # 第 1.1 节和第 4 章基于国行 One UI 8（Android 16）的 com.samsung.android.packageinstaller 16.1.04.0，采用反编译、调用链和请求参数分析。
+  # 第 5.2 节另述安装器通过 Binder 调用腾讯手机管家扫描服务，原文未列出该服务的联网域名。
+  - DOMAIN,tdapi.srcgsre.com # 可信下载配置（/trust-download-config），拉取游戏包名映射和免检白名单
+  - DOMAIN,cn-ms.galaxyappstore.com # Galaxy Store 版本比对（/vas/stub/stubUpdateCheckEx.as），提交待装 APK 包名和版本号，受安全下载协议状态影响
+  - DOMAIN,adx.ad-survey.com # 鹏泰互动广告匹配（/store/match），用于推荐应用，代码含曝光和点击追踪流程
+  - DOMAIN,clickstream-data.srcgsre.com # ClickStreamAnalytics 安装埋点（/data），记录安装来源、目标应用和扫描结果，由后台任务批量处理
+  - DOMAIN,dc.di.atlas.samsung.com # DiagMon / SamsungAnalytics 诊断日志相关端点，安装器通过系统诊断代理投递，具体载荷待运行时核实
