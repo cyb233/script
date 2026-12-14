@@ -49,6 +49,11 @@
     [README](./ehentai/eh)
     [Greasyfork](https://greasyfork.org/zh-CN/scripts/477539-e%E7%AB%99%E6%94%B6%E8%97%8F%E7%BB%9F%E8%AE%A1)
 
+- [**github/**](./github/)
+  GitHub 相关脚本
+  - [`github-issue-pr-scanner.user.js`](./github/github-issue-pr-scanner.user.js)：扫描个人及可选组织仓库中的 Issues 与 Pull Requests，支持筛选和分页
+    [README](./github/README.md)
+
 - [**fanbox/**](./fanbox/)  
   Fanbox 相关脚本
   - [`fanbox.user.js`](./fanbox/fanbox.user.js)：Fanbox 投稿批量下载与增强脚本  
